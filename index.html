@@ -2,11 +2,11 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101722"><meta name="description" content="Private-local GLB preview viewer. Open and inspect 3D GLB models in your browser.">
+<meta name="theme-color" content="#101722"><meta name="description" content="Local GLB model, skeleton and animation inspector.">
 <title>MIMIPOPIA · GLB Viewer</title><link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<header><div class="brand"><span class="mark">M</span><span>MIMIPOPIA <small>GLB PREVIEWER</small></span></div><span class="pill">LOCAL FILE · NO UPLOAD</span></header>
+<header><div class="brand"><span class="mark">M</span><span>MIMIPOPIA <small>GLB INSPECTOR</small></span></div><span class="pill">LOCAL FILE · NO UPLOAD</span></header>
 <main>
 <section class="intro"><p class="eyebrow">3D MODEL INSPECTION</p><h1>Bring your model<br><em>into view.</em></h1><p>Pilih file .GLB dari perangkat. Model dibuka langsung di browser—file tidak dikirim ke server.</p></section>
 <section class="panel">
@@ -14,10 +14,27 @@
 <div class="picker-row"><label class="picker" for="file">PILIH FILE GLB<input id="file" type="file" accept=".glb,model/gltf-binary"></label><span id="filename">Belum ada model</span></div>
 <div class="stage"><canvas id="canvas" aria-label="Interactive 3D model preview"></canvas><div id="empty" class="empty">Pilih file GLB untuk menampilkan model 3D.</div></div>
 <div class="controls" aria-label="Camera presets"><button data-view="front">DEPAN</button><button data-view="back">BELAKANG</button><button data-view="left">KIRI</button><button data-view="right">KANAN</button><button data-view="top">ATAS</button><button data-view="three" aria-pressed="true">3/4</button></div>
-<div class="controls"><button id="reset">RESET KAMERA</button><button id="spin" aria-pressed="false">PUTAR OTOMATIS</button></div>
-<p id="message" class="hint">Geser untuk memutar · cubit untuk zoom · dua jari untuk menggeser. Maksimum file 200 MB.</p>
+<div class="controls"><button id="reset">RESET KAMERA</button><button id="spin" aria-pressed="false">PUTAR OTOMATIS</button><button id="skeleton" aria-pressed="false">TAMPILKAN TULANG</button></div>
 </section>
-<section class="note"><strong>Catatan pemeriksaan</strong><p>Viewer ini hanya membantu inspeksi visual. Model yang berhasil dimuat belum otomatis lolos pemeriksaan anatomi, topologi, tekstur, skeleton, skinning, atau kesiapan produksi.</p></section>
+<section class="panel">
+<div class="panel-head"><h2>02 · Animation test</h2><span id="animation-count" class="status">0 CLIPS</span></div>
+<div class="animation-row"><label for="animation">Pilih action / ekspresi</label><select id="animation" disabled><option value="">Belum ada animasi</option></select><button id="play" disabled>PUTAR</button></div>
+<p id="animation-info" class="hint">Klip animasi yang tertanam di GLB akan muncul di sini.</p>
+</section>
+<section class="panel">
+<div class="panel-head"><h2>03 · Model diagnostics</h2><span id="diagnostic-status" class="status">NO MODEL</span></div>
+<div class="stats">
+<div><small>MESH</small><strong id="mesh-count">—</strong></div>
+<div><small>SKINS</small><strong id="skin-count">—</strong></div>
+<div><small>BONES / JOINTS</small><strong id="joint-count">—</strong></div>
+<div><small>MATERIALS</small><strong id="material-count">—</strong></div>
+</div>
+<div class="diagnostic-block"><h3>Skeleton joints</h3><ul id="joint-list"><li>Belum ada data.</li></ul></div>
+<div class="diagnostic-block"><h3>Animation clips</h3><ul id="clip-list"><li>Belum ada data.</li></ul></div>
+<div class="diagnostic-block"><h3>Materials & textures</h3><ul id="material-list"><li>Belum ada data.</li></ul></div>
+<p class="hint">Pemeriksaan ini membaca struktur GLB. Ini bukan penilaian otomatis atas anatomi, kualitas deformasi, atau kelayakan produksi.</p>
+</section>
+<section class="note"><strong>Catatan pemeriksaan</strong><p>Viewer membantu inspeksi visual dan struktur. Model yang berhasil dimuat belum otomatis lolos pemeriksaan anatomi, topologi, tekstur, skeleton, skinning, atau kesiapan produksi.</p></section>
 <footer>MIMIPOPIA GLB VIEWER · REFERENCE FIRST · NO MODEL UPLOAD</footer>
 </main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
