@@ -74,7 +74,7 @@ function showDiagnostics(root,gltf){
 }
 function toggleSkeleton(show){
  skeletonHelpers.forEach(h=>{scene.remove(h);dispose(h);});skeletonHelpers=[];
- if(show&&model){model.traverse(o=>{if(o.isSkinnedMesh){const h=new THREE.SkeletonHelper(o);h.material.depthTest=false;h.material.transparent=true;h.material.opacity=.9;h.renderOrder=10;scene.add(h);skeletonHelpers.push(h);}});}
+ if(show&&model){const h=new THREE.SkeletonHelper(model);h.material.depthTest=false;h.material.transparent=true;h.material.opacity=.9;h.renderOrder=10;scene.add(h);skeletonHelpers.push(h);}
 }
 async function load(file){
  if(!file)return;
